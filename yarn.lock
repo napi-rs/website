@@ -4359,14 +4359,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@waaark/luge@npm:^0.6.20-beta":
-  version: 0.6.20-beta
-  resolution: "@waaark/luge@npm:0.6.20-beta"
-  dependencies:
-    bowser: "npm:^2.11.0"
-    virtual-scroll: "npm:^2.2.1"
-    whatwg-fetch: "npm:^3.6.19"
-  checksum: 10c0/bd54345ce7c720439ae60e0e3276d2c499081ded38f177cc6a33c3d5436226126058b11d55f79fd0b1fd5670c566e91f9bed8a51f638f5deb60f3d8cc8481c29
+"@waaark/luge@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@waaark/luge@npm:1.0.0"
+  checksum: 10c0/766f7a1c8fe1536c352e1f05027a231219d8455012bd7be9e6b549c623dc16f45f0e9edc4a337a6bd7eebe5029783cfae57304012da423246ddf218c4e784bf8
   languageName: node
   linkType: hard
 
@@ -4837,13 +4833,6 @@ __metadata:
   version: 1.0.0
   resolution: "boolbase@npm:1.0.0"
   checksum: 10c0/e4b53deb4f2b85c52be0e21a273f2045c7b6a6ea002b0e139c744cb6f95e9ec044439a52883b0d74dedd1ff3da55ed140cfdddfed7fb0cccbed373de5dce1bcf
-  languageName: node
-  linkType: hard
-
-"bowser@npm:^2.11.0":
-  version: 2.14.1
-  resolution: "bowser@npm:2.14.1"
-  checksum: 10c0/bb69b55ba7f0456e3dc07d0cfd9467f985581f640ba8fd426b08754a6737ee0d6cf3b50607941e5255f04c83075b952ece0599f978dd4d20f1e95461104c5ffd
   languageName: node
   linkType: hard
 
@@ -8412,7 +8401,7 @@ __metadata:
     "@types/react-dom": "npm:^19.0.0"
     "@void/md": "npm:1.4.0"
     "@void/react": "npm:1.4.0"
-    "@waaark/luge": "npm:^0.6.20-beta"
+    "@waaark/luge": "npm:^1.0.0"
     autoprefixer: "npm:^10.5.2"
     buffer: "npm:^6.0.3"
     class-variance-authority: "npm:^0.7.1"
@@ -10381,13 +10370,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tiny-emitter@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "tiny-emitter@npm:2.1.0"
-  checksum: 10c0/459c0bd6e636e80909898220eb390e1cba2b15c430b7b06cec6ac29d87acd29ef618b9b32532283af749f5d37af3534d0e3bde29fdf6bcefbf122784333c953d
-  languageName: node
-  linkType: hard
-
 "tiny-inflate@npm:^1.0.0":
   version: 1.0.3
   resolution: "tiny-inflate@npm:1.0.3"
@@ -10926,15 +10908,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"virtual-scroll@npm:^2.2.1":
-  version: 2.2.1
-  resolution: "virtual-scroll@npm:2.2.1"
-  dependencies:
-    tiny-emitter: "npm:^2.1.0"
-  checksum: 10c0/4cae185fa97359a5f29561d29c8310a9b1e0973aa4841446b870bb615352e0a804d217caa415dd67ad7d748256075fdcc8fab9fe89437b5004bee453ba2315e3
-  languageName: node
-  linkType: hard
-
 "vite-plus@npm:^1.0.0":
   version: 1.4.0
   resolution: "vite-plus@npm:1.4.0"
@@ -11281,13 +11254,6 @@ __metadata:
   bin:
     void: dist/cli/cli.mjs
   checksum: 10c0/bc76c871afd2fd0d36529592e1a55c139af98d1402e671c30f8c4adc4faac1855d7ccd47cc4a425295b7a1dbfc3bbeca02ebbb6db537e456343049a8a92770ab
-  languageName: node
-  linkType: hard
-
-"whatwg-fetch@npm:^3.6.19":
-  version: 3.6.20
-  resolution: "whatwg-fetch@npm:3.6.20"
-  checksum: 10c0/fa972dd14091321d38f36a4d062298df58c2248393ef9e8b154493c347c62e2756e25be29c16277396046d6eaa4b11bd174f34e6403fff6aaca9fb30fa1ff46d
   languageName: node
   linkType: hard
 

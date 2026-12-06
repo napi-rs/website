@@ -25,7 +25,7 @@
     "@resvg/resvg-wasm": "2.6.2",
     "@void/md": "1.4.0",
     "@void/react": "1.4.0",
-    "@waaark/luge": "^0.6.20-beta",
+    "@waaark/luge": "^1.0.0",
     "buffer": "^6.0.3",
     "class-variance-authority": "^0.7.1",
     "classnames": "^2.5.1",
