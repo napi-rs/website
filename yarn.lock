@@ -4969,6 +4969,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"character-entities@npm:^2.0.2":
+  version: 2.0.2
+  resolution: "character-entities@npm:2.0.2"
+  checksum: 10c0/b0c645a45bcc90ff24f0e0140f4875a8436b8ef13b6bcd31ec02cfb2ca502b680362aa95386f7815bdc04b6464d48cf191210b3840d7c04241a149ede591a308
+  languageName: node
+  linkType: hard
+
 "chevrotain@npm:~13.2.0":
   version: 13.2.0
   resolution: "chevrotain@npm:13.2.0"
@@ -7688,7 +7695,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"markdown-exit@npm:1.3.0, markdown-exit@npm:^1.3.0":
+"markdown-exit@npm:2.1.3":
+  version: 2.1.3
+  resolution: "markdown-exit@npm:2.1.3"
+  dependencies:
+    character-entities: "npm:^2.0.2"
+    linkify-it: "npm:^6.1.0"
+    mdurl: "npm:^2.1.0"
+    punycode.js: "npm:^2.3.1"
+    uc.micro: "npm:^3.0.0"
+  checksum: 10c0/c9d2ef4a579bd21ec578e46b142f487a203b4c6da1414cf5c45b4e0c99744faa82382fd9aa9cf06f5ef38767deac37922e6e4aee81ecd9313aa943e457a189ea
+  languageName: node
+  linkType: hard
+
+"markdown-exit@npm:^1.3.0":
   version: 1.3.0
   resolution: "markdown-exit@npm:1.3.0"
   dependencies:
@@ -8137,7 +8157,7 @@ __metadata:
     gsap: "npm:^3.15.0"
     lodash-es: "npm:^4.18.1"
     lucide-react: "npm:^1.22.0"
-    markdown-exit: "npm:1.3.0"
+    markdown-exit: "npm:2.1.3"
     markdown-it: "npm:^15.0.2"
     mermaid: "npm:^12.0.0"
     postcss: "npm:^8.5.16"
