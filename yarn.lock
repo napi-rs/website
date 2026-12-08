@@ -745,6 +745,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@emnapi/core@npm:2.0.0-beta.5":
+  version: 2.0.0-beta.5
+  resolution: "@emnapi/core@npm:2.0.0-beta.5"
+  dependencies:
+    "@emnapi/wasi-threads": "npm:2.3.0"
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/45118760033458a7c3e3c798e1cbcf3747e21fd0b4958bce11dddcd78e4684ec867672d536e5f8cbf066cb40ec9d422bc23a2e5dbf35d845c0a1da63f60f38a6
+  languageName: node
+  linkType: hard
+
 "@emnapi/core@npm:^1.11.3":
   version: 1.11.3
   resolution: "@emnapi/core@npm:1.11.3"
@@ -761,6 +771,15 @@ __metadata:
   dependencies:
     tslib: "npm:^2.4.0"
   checksum: 10c0/d50727fb82133a273569aec52a0b30bf6483eb081d88c16a8bf19860b2214e24cec8e19cdea150601e098c2e695bd1e3b34569b828ae956ca71cb67580e63f9b
+  languageName: node
+  linkType: hard
+
+"@emnapi/runtime@npm:2.0.0-beta.5":
+  version: 2.0.0-beta.5
+  resolution: "@emnapi/runtime@npm:2.0.0-beta.5"
+  dependencies:
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/5b7351b3fca55f90cf25e35d7b3fbbf7bb07269e008ffafa3b0f0edfa721c6b26258ae9808441377559080442b98f74c547c26640f657355be56f1e9d473eb85
   languageName: node
   linkType: hard
 
@@ -788,6 +807,15 @@ __metadata:
   dependencies:
     tslib: "npm:^2.4.0"
   checksum: 10c0/27c6574fecf7bdb3db0f1da61833b61311ec98d9b6910b629da663ade5cae97fb1bc10ae39902d7771210d845e0e7039378138a1f892b2753a496b899be3c378
+  languageName: node
+  linkType: hard
+
+"@emnapi/wasi-threads@npm:2.3.0":
+  version: 2.3.0
+  resolution: "@emnapi/wasi-threads@npm:2.3.0"
+  dependencies:
+    tslib: "npm:^2.4.0"
+  checksum: 10c0/af0e5b8119f4b4c3cfa30f23467e0656a01734a4c501647447a6f7df8386da5092932d30ab91f22dd1fa1dba43b13fdb94599273cdc48f84922de384c4fcc783
   languageName: node
   linkType: hard
 
@@ -1749,65 +1777,65 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@napi-rs/image-android-arm64@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-android-arm64@npm:1.16.0"
+"@napi-rs/image-android-arm64@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-android-arm64@npm:1.16.1"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@napi-rs/image-darwin-arm64@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-darwin-arm64@npm:1.16.0"
+"@napi-rs/image-darwin-arm64@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-darwin-arm64@npm:1.16.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@napi-rs/image-darwin-x64@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-darwin-x64@npm:1.16.0"
+"@napi-rs/image-darwin-x64@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-darwin-x64@npm:1.16.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@napi-rs/image-freebsd-x64@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-freebsd-x64@npm:1.16.0"
+"@napi-rs/image-freebsd-x64@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-freebsd-x64@npm:1.16.1"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@napi-rs/image-linux-arm-gnueabihf@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-linux-arm-gnueabihf@npm:1.16.0"
+"@napi-rs/image-linux-arm-gnueabihf@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-linux-arm-gnueabihf@npm:1.16.1"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@napi-rs/image-linux-arm64-gnu@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-linux-arm64-gnu@npm:1.16.0"
+"@napi-rs/image-linux-arm64-gnu@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-linux-arm64-gnu@npm:1.16.1"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@napi-rs/image-linux-arm64-musl@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-linux-arm64-musl@npm:1.16.0"
+"@napi-rs/image-linux-arm64-musl@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-linux-arm64-musl@npm:1.16.1"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@napi-rs/image-linux-x64-gnu@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-linux-x64-gnu@npm:1.16.0"
+"@napi-rs/image-linux-x64-gnu@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-linux-x64-gnu@npm:1.16.1"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@napi-rs/image-linux-x64-musl@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-linux-x64-musl@npm:1.16.0"
+"@napi-rs/image-linux-x64-musl@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-linux-x64-musl@npm:1.16.1"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
@@ -1823,43 +1851,55 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@napi-rs/image-win32-arm64-msvc@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-win32-arm64-msvc@npm:1.16.0"
+"@napi-rs/image-wasm32-wasi@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-wasm32-wasi@npm:1.16.1"
+  dependencies:
+    "@emnapi/core": "npm:2.0.0-beta.5"
+    "@emnapi/runtime": "npm:2.0.0-beta.5"
+    "@napi-rs/wasm-runtime": "npm:~1.3.0"
+  conditions: cpu=wasm32
+  languageName: node
+  linkType: hard
+
+"@napi-rs/image-win32-arm64-msvc@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-win32-arm64-msvc@npm:1.16.1"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@napi-rs/image-win32-ia32-msvc@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-win32-ia32-msvc@npm:1.16.0"
+"@napi-rs/image-win32-ia32-msvc@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-win32-ia32-msvc@npm:1.16.1"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
 
-"@napi-rs/image-win32-x64-msvc@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image-win32-x64-msvc@npm:1.16.0"
+"@napi-rs/image-win32-x64-msvc@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image-win32-x64-msvc@npm:1.16.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@napi-rs/image@npm:1.16.0":
-  version: 1.16.0
-  resolution: "@napi-rs/image@npm:1.16.0"
+"@napi-rs/image@npm:1.16.1":
+  version: 1.16.1
+  resolution: "@napi-rs/image@npm:1.16.1"
   dependencies:
-    "@napi-rs/image-android-arm64": "npm:1.16.0"
-    "@napi-rs/image-darwin-arm64": "npm:1.16.0"
-    "@napi-rs/image-darwin-x64": "npm:1.16.0"
-    "@napi-rs/image-freebsd-x64": "npm:1.16.0"
-    "@napi-rs/image-linux-arm-gnueabihf": "npm:1.16.0"
-    "@napi-rs/image-linux-arm64-gnu": "npm:1.16.0"
-    "@napi-rs/image-linux-arm64-musl": "npm:1.16.0"
-    "@napi-rs/image-linux-x64-gnu": "npm:1.16.0"
-    "@napi-rs/image-linux-x64-musl": "npm:1.16.0"
-    "@napi-rs/image-win32-arm64-msvc": "npm:1.16.0"
-    "@napi-rs/image-win32-ia32-msvc": "npm:1.16.0"
-    "@napi-rs/image-win32-x64-msvc": "npm:1.16.0"
+    "@napi-rs/image-android-arm64": "npm:1.16.1"
+    "@napi-rs/image-darwin-arm64": "npm:1.16.1"
+    "@napi-rs/image-darwin-x64": "npm:1.16.1"
+    "@napi-rs/image-freebsd-x64": "npm:1.16.1"
+    "@napi-rs/image-linux-arm-gnueabihf": "npm:1.16.1"
+    "@napi-rs/image-linux-arm64-gnu": "npm:1.16.1"
+    "@napi-rs/image-linux-arm64-musl": "npm:1.16.1"
+    "@napi-rs/image-linux-x64-gnu": "npm:1.16.1"
+    "@napi-rs/image-linux-x64-musl": "npm:1.16.1"
+    "@napi-rs/image-wasm32-wasi": "npm:1.16.1"
+    "@napi-rs/image-win32-arm64-msvc": "npm:1.16.1"
+    "@napi-rs/image-win32-ia32-msvc": "npm:1.16.1"
+    "@napi-rs/image-win32-x64-msvc": "npm:1.16.1"
   dependenciesMeta:
     "@napi-rs/image-android-arm64":
       optional: true
@@ -1879,13 +1919,15 @@ __metadata:
       optional: true
     "@napi-rs/image-linux-x64-musl":
       optional: true
+    "@napi-rs/image-wasm32-wasi":
+      optional: true
     "@napi-rs/image-win32-arm64-msvc":
       optional: true
     "@napi-rs/image-win32-ia32-msvc":
       optional: true
     "@napi-rs/image-win32-x64-msvc":
       optional: true
-  checksum: 10c0/a6d2523eced4064ffaae518e75c47733af6bd9664e3f4a792a76855f86ffab3d95a2436ece67ee508540f0bb84f1fa51b0705e996b5cf621e1ffd86d030fc8e6
+  checksum: 10c0/51b80fdf943877ff4fb262a8f52dcbdb8ff90f6e7ffa338901a660e6223c641cbcf1c123c2359717cfbabaeed7fd99976db909fe2725e886c20364f18319e051
   languageName: node
   linkType: hard
 
@@ -2027,6 +2069,18 @@ __metadata:
     "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
     "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
   checksum: 10c0/aab492b488fd86563eacda3fe356db68d273d11ec0e999793445d964dc7bbbf9e9a4b80f9c2e243d084393ee53434e668ac1e7308deb44b87b9c18926667a801
+  languageName: node
+  linkType: hard
+
+"@napi-rs/wasm-runtime@npm:~1.3.0":
+  version: 1.3.0
+  resolution: "@napi-rs/wasm-runtime@npm:1.3.0"
+  dependencies:
+    "@tybys/wasm-util": "npm:^0.10.3"
+  peerDependencies:
+    "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+    "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+  checksum: 10c0/5b8472b42d289ef7a74e8092a6fb071ad593f10b19a1ee6072f8c4badb55d0ea471fcafab25a1bf645e6e6448c716ccb733e80527e560673299cb28ce514e69c
   languageName: node
   linkType: hard
 
@@ -7709,7 +7763,7 @@ __metadata:
     "@expo-google-fonts/inter": "npm:^0.4.2"
     "@expo-google-fonts/manrope": "npm:^0.4.2"
     "@expo-google-fonts/noto-sans-sc": "npm:^0.4.3"
-    "@napi-rs/image": "npm:1.16.0"
+    "@napi-rs/image": "npm:1.16.1"
     "@napi-rs/image-wasm32-wasi": "npm:1.16.0"
     "@radix-ui/react-dialog": "npm:^1.1.18"
     "@radix-ui/react-popover": "npm:^1.1.18"
