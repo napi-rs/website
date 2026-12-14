@@ -1,13 +1,11 @@
 import { writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createCssVariablesTheme } from 'shiki'
 import { defineConfig } from 'vite-plus'
 import { voidPlugin } from 'void'
 import { voidReact } from '@void/react/plugin'
 import { voidMarkdown } from '@void/md/plugin'
 import { changelogData } from './lib/changelog/plugin.ts'
-import { shikiLightCssVars } from './lib/shiki-themes.ts'
 import { convertFenceHighlightMeta } from './lib/md/fence-highlight.ts'
 import { markCodeFilenames } from './lib/md/code-filename.ts'
 import { transformPmTabs } from './lib/md/pm-tabs.ts'
@@ -17,23 +15,6 @@ import { generateRss } from './scripts/generate-rss.mjs'
 import { searchIndexPlugin } from './scripts/build-search-index.mjs'
 import { lastmodPlugin } from './scripts/build-lastmod.mjs'
 import { svgoInline } from './lib/svg/svgo-plugin.ts'
-
-// Docs dark code theme. napi.rs / Nextra highlight code with Shiki's
-// `css-variables` theme (signature: GREEN string literals #4bb74a), NOT
-// github-dark (which renders strings BLUE). @void/md passes `shiki.themes`
-// straight to createHighlighter/codeToHtml, both of which accept a theme
-// OBJECT, so this css-variables theme becomes the dark half of the dual-theme
-// output: every token emits `--shiki-dark:var(--shiki-token-…)`, and code.css's
-// dark swap (`color:var(--shiki-dark)`) resolves them against the --shiki-token-*
-// hexes defined in pages/theme.css. The LIGHT half is a matching css-variables
-// theme (shikiLightCssVars, --shiki-light- prefix, lib/shiki-themes.ts) so light
-// mode keeps napi.rs's GREEN strings too instead of github-light's blue. Mirrors
-// the landing demo panel (scripts/build-demo-code.mjs + components/landing/live-demo.css).
-const shikiDarkCssVars = createCssVariablesTheme({
-  name: 'css-variables',
-  variablePrefix: '--shiki-',
-  fontStyle: true,
-})
 
 // Project root, used to wire the `@/*` -> `./*` path alias (mirrors tsconfig
 // compilerOptions.paths) so runtime imports like `@/lib/utils` /
@@ -314,27 +295,8 @@ export default defineConfig({
         },
         // enforce:'pre', auto-detects React → MUST come after voidReact()
         voidMarkdown({
-          shiki: {
-            // Runtime accepts a theme OBJECT for either half; the @void/md type
-            // narrows `themes` to { light: string; dark: string }, so cast the
-            // css-variables object to satisfy the declared type (runtime is fine).
-            themes: {
-              light: shikiLightCssVars as unknown as string,
-              dark: shikiDarkCssVars as unknown as string,
-            },
-            langs: [
-              'rust',
-              'toml',
-              'bash',
-              'json',
-              'js',
-              'jsx',
-              'ts',
-              'tsx',
-              'diff',
-              'yaml',
-            ],
-          },
+          // @void/md takes theme names only (custom theme objects are not supported).
+          themes: { light: 'github-light', dark: 'github-dark' },
         }),
         // Emit sitemap.xml + the raw `.md` assets into the client build output.
         // Defined as a factory in scripts/generate-sitemap.mjs (co-located with
