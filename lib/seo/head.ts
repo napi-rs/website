@@ -28,8 +28,13 @@ export function buildSeoHead({
   // og:image AND JSON-LD all agree — previously canonical said en while the
   // JSON-LD url/inLanguage still said cn/zh-CN.
   const effectivePath = isFallback ? neutralPath(publicPath) : publicPath
-  const canonical = selfCanonical(effectivePath)
-  const imageUrl = ogImageUrl(effectivePath)
+  // canonical/imageUrl derive from the REQUEST PATH, which arrives percent-
+  // DECODED (Hono's getPath runs decodeURI), so an unmatched URL like
+  // /%22%3E%3Cimg… 404s with a literal `"`/`<` here. Escape them exactly like
+  // title/description so they cannot break out of the double-quoted href/
+  // content attributes below; a no-op for real route paths.
+  const canonical = escapeAttr(selfCanonical(effectivePath))
+  const imageUrl = escapeAttr(ogImageUrl(effectivePath))
   // title/description are page-authored and flow straight into `content="…"`
   // attributes — escape them so a `"` or `<` cannot break out of the attribute.
   const t = escapeAttr(title)
