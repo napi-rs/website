@@ -103,6 +103,42 @@ describe('buildSeoHead', () => {
     expect(out).not.toContain('<b>')
     expect(out).not.toContain('<x>')
   })
+  it('escapes " and < in the path-derived canonical/og:url/og:image so a crafted request path cannot break out of the attribute', () => {
+    // Hono hands middleware the percent-DECODED path, so an unmatched URL like
+    // /%22%3E%3Cimg… 404s with a literal `"><img …>` in publicPath. Without
+    // escaping, that reflects into href="…"/content="…" and executes (F-2).
+    const out = buildSeoHead({
+      ...base,
+      publicPath: '/docs/"><img src=x onerror=alert(1)>',
+    })
+    expect(out).toContain(
+      '<link rel="canonical" href="https://napi.rs/docs/&quot;&gt;&lt;img src=x onerror=alert(1)&gt;">',
+    )
+    expect(out).toContain(
+      '<meta property="og:url" content="https://napi.rs/docs/&quot;&gt;&lt;img src=x onerror=alert(1)&gt;">',
+    )
+    expect(out).toContain(
+      '<meta property="og:image" content="https://napi.rs/og/docs/&quot;&gt;&lt;img src=x onerror=alert(1)&gt;.png">',
+    )
+    expect(out).toContain(
+      '<meta name="twitter:image" content="https://napi.rs/og/docs/&quot;&gt;&lt;img src=x onerror=alert(1)&gt;.png">',
+    )
+    // the raw payload never appears — no attribute breakout anywhere in the head
+    expect(out).not.toContain('"><img')
+  })
+  it('escapes a cn-prefixed crafted path in canonical + og:image too', () => {
+    const out = buildSeoHead({
+      ...base,
+      publicPath: '/cn/docs/"><svg onload=alert(1)>',
+    })
+    expect(out).toContain(
+      '<link rel="canonical" href="https://napi.rs/cn/docs/&quot;&gt;&lt;svg onload=alert(1)&gt;">',
+    )
+    expect(out).toContain(
+      '<meta property="og:image" content="https://napi.rs/og/cn/docs/&quot;&gt;&lt;svg onload=alert(1)&gt;.png">',
+    )
+    expect(out).not.toContain('"><svg')
+  })
   it('keeps JSON-LD url + inLanguage in sync with the canonical on an i18n-fallback page', () => {
     const out = buildSeoHead({
       ...base,
