@@ -7844,6 +7844,7 @@ __metadata:
     lucide-react: "npm:^1.22.0"
     markdown-exit: "npm:2.1.3"
     markdown-it: "npm:^15.0.2"
+    markdown-it-anchor: "npm:^10.1.0"
     mermaid: "npm:^12.0.0"
     postcss: "npm:^8.5.16"
     postcss-functions: "npm:^4.0.2"
