@@ -47,6 +47,27 @@ export interface RenderedImage {
 export const DATA_KEY = 'sponsors:data'
 export const MANIFEST_KEY = 'sponsors:manifest'
 
+// Best-effort de-dupe for the cold-miss background warm in the image routes.
+// Without it, every request that misses the cache during a cold window (first
+// deploy, transient KV/R2 failure, a refused empty snapshot) queues its own
+// forced 4-blob re-render + R2 write-back, so N concurrent misses do N full
+// refreshes (Void Cloud finding F-5/F-6). KV has no atomic set-if-absent and
+// is eventually consistent across locations, so this only collapses most of a
+// stampede, not all of it; the TTL (KV's 60s minimum) bounds how long a warm
+// that died mid-way can block the next one. Any KV error means "don't warm".
+export const WARM_LOCK_KEY = 'sponsors:warming'
+const WARM_LOCK_TTL_SECONDS = 60
+
+export async function claimWarmSlot(kv: KVStore): Promise<boolean> {
+  try {
+    if (await kv.get(WARM_LOCK_KEY, { type: 'text' })) return false
+    await kv.put(WARM_LOCK_KEY, '1', { expirationTtl: WARM_LOCK_TTL_SECONDS })
+    return true
+  } catch {
+    return false
+  }
+}
+
 export function imageSlot(format: ImageFormat, theme: ImageTheme): string {
   return `${format}:${theme}`
 }

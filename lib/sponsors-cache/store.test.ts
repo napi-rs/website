@@ -7,6 +7,8 @@ import {
   readImage,
   writeSnapshot,
   imageSlot,
+  claimWarmSlot,
+  WARM_LOCK_KEY,
   DATA_KEY,
   MANIFEST_KEY,
   type KVStore,
@@ -202,5 +204,29 @@ describe('store', () => {
     }
     expect(await readManifest(kv)).toBeNull()
     expect(await readData(kv)).toBeNull()
+  })
+})
+
+describe('claimWarmSlot', () => {
+  it('grants the first caller and refuses the next while the lock is held', async () => {
+    const kv = fakeKV()
+    expect(await claimWarmSlot(kv)).toBe(true)
+    expect(kv.store.get(WARM_LOCK_KEY)).toBe('1')
+    expect(await claimWarmSlot(kv)).toBe(false)
+  })
+
+  it('sets a TTL so a dead warm cannot block the next one forever', async () => {
+    const kv = fakeKV()
+    const put = vi.spyOn(kv, 'put')
+    await claimWarmSlot(kv)
+    expect(put).toHaveBeenCalledWith(WARM_LOCK_KEY, '1', { expirationTtl: 60 })
+  })
+
+  it('treats a KV error as "do not warm" instead of throwing', async () => {
+    const kv: KVStore = {
+      get: () => Promise.reject(new Error('kv down')),
+      put: () => Promise.resolve(),
+    }
+    expect(await claimWarmSlot(kv)).toBe(false)
   })
 })
