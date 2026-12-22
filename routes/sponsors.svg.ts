@@ -19,6 +19,7 @@ import { ensureYoga } from '../lib/sponsors-image/card.ts'
 import { renderSponsorsImage } from '../lib/sponsors-image/render.ts'
 import {
   readImage,
+  claimWarmSlot,
   type KVStore,
   type R2Store,
 } from '../lib/sponsors-cache/store.ts'
@@ -60,7 +61,9 @@ export const GET = defineHandler(async (c) => {
     sponsors,
     fonts,
   })
-  if (e.KV && e.STORAGE) {
+  // Only one cold miss per ~minute queues the forced warm (see claimWarmSlot);
+  // the rest just serve their own render.
+  if (e.KV && e.STORAGE && (await claimWarmSlot(e.KV))) {
     const kv = e.KV
     const r2 = e.STORAGE
     c.executionCtx.waitUntil(
