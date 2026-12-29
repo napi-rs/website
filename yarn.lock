@@ -668,16 +668,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@emnapi/core@npm:2.0.0-rc.1":
-  version: 2.0.0-rc.1
-  resolution: "@emnapi/core@npm:2.0.0-rc.1"
-  dependencies:
-    "@emnapi/wasi-threads": "npm:2.3.0"
-    tslib: "npm:^2.4.0"
-  checksum: 10c0/d62112e958fc1bc2466956d1581f7052e8f1c0f13b673fe69a4d61fde18b6a150a7ad0b07d240a6700248a61e15098344b71dbb55d327db664e6344c482044a1
-  languageName: node
-  linkType: hard
-
 "@emnapi/core@npm:2.0.0-rc.2":
   version: 2.0.0-rc.2
   resolution: "@emnapi/core@npm:2.0.0-rc.2"
@@ -694,15 +684,6 @@ __metadata:
     "@emnapi/wasi-threads": "npm:1.2.3"
     tslib: "npm:^2.4.0"
   checksum: 10c0/4ca08d349a82d5d2887ccc9e12df630877b0412ddcd59b9faee61e3c3947ccead27a18257a18bfe17abdf2b0709857808ad75d423ac49edd50c32fb140a7ed6e
-  languageName: node
-  linkType: hard
-
-"@emnapi/runtime@npm:2.0.0-rc.1":
-  version: 2.0.0-rc.1
-  resolution: "@emnapi/runtime@npm:2.0.0-rc.1"
-  dependencies:
-    tslib: "npm:^2.4.0"
-  checksum: 10c0/f036533932992844279ebc8892abcb21de7850218e7c9c5dc9e7ef947138b52a59671b196aace36e90aa4f673e18f144159c2722ee0d2363a0935889c1377460
   languageName: node
   linkType: hard
 
@@ -728,15 +709,6 @@ __metadata:
   dependencies:
     tslib: "npm:^2.4.0"
   checksum: 10c0/5aed84bc5dbe867973b20406ca1ed95661a4892ecaef80378fdf2d37424b3f7b9c428df8a3e1d82b783a3345a530032bf049e699e1f113ea52203c3e9b4e6ce5
-  languageName: node
-  linkType: hard
-
-"@emnapi/wasi-threads@npm:2.3.0":
-  version: 2.3.0
-  resolution: "@emnapi/wasi-threads@npm:2.3.0"
-  dependencies:
-    tslib: "npm:^2.4.0"
-  checksum: 10c0/af0e5b8119f4b4c3cfa30f23467e0656a01734a4c501647447a6f7df8386da5092932d30ab91f22dd1fa1dba43b13fdb94599273cdc48f84922de384c4fcc783
   languageName: node
   linkType: hard
 
@@ -2116,18 +2088,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@napi-rs/image-wasm32-wasi@npm:1.17.0":
-  version: 1.17.0
-  resolution: "@napi-rs/image-wasm32-wasi@npm:1.17.0"
-  dependencies:
-    "@emnapi/core": "npm:2.0.0-rc.1"
-    "@emnapi/runtime": "npm:2.0.0-rc.1"
-    "@napi-rs/wasm-runtime": "npm:1.3.1"
-  checksum: 10c0/550443ff2fcf4065311c7a421e53f69eebb9dd15666e35bfdc4ee79c1645b4953c5ef11999358fe29185600040bbf35ad2de50b1d49b30e44dea691fd8108e0c
-  conditions: cpu=wasm32
-  languageName: node
-  linkType: hard
-
 "@napi-rs/image-wasm32-wasi@npm:1.17.1":
   version: 1.17.1
   resolution: "@napi-rs/image-wasm32-wasi@npm:1.17.1"
@@ -2135,6 +2095,7 @@ __metadata:
     "@emnapi/core": "npm:2.0.0-rc.2"
     "@emnapi/runtime": "npm:2.0.0-rc.2"
     "@napi-rs/wasm-runtime": "npm:~1.3.1"
+  checksum: 10c0/765fd154c87dd2c31799f90c710f9de36fb8da66ccd60c74054afca808db2122951aeb2360eefa565e8b64a991de38d421bd52319dc7021ff388c557295be8e0
   conditions: cpu=wasm32
   languageName: node
   linkType: hard
@@ -2337,18 +2298,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@napi-rs/wasm-runtime@npm:1.3.1, @napi-rs/wasm-runtime@npm:~1.3.1":
-  version: 1.3.1
-  resolution: "@napi-rs/wasm-runtime@npm:1.3.1"
-  dependencies:
-    "@tybys/wasm-util": "npm:^0.11.0"
-  peerDependencies:
-    "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
-    "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
-  checksum: 10c0/a8f6f0a98e65f21ef8b500b4ef23a1e51328b548759119753687284223a11fc82c86f4c5bd8556c72eb34660f425cac87fd6d21b623e7b761bcdab8e4b19b701
-  languageName: node
-  linkType: hard
-
 "@napi-rs/wasm-runtime@npm:^1.2.2":
   version: 1.3.0
   resolution: "@napi-rs/wasm-runtime@npm:1.3.0"
@@ -2358,6 +2307,18 @@ __metadata:
     "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
     "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
   checksum: 10c0/5b8472b42d289ef7a74e8092a6fb071ad593f10b19a1ee6072f8c4badb55d0ea471fcafab25a1bf645e6e6448c716ccb733e80527e560673299cb28ce514e69c
+  languageName: node
+  linkType: hard
+
+"@napi-rs/wasm-runtime@npm:~1.3.1":
+  version: 1.3.1
+  resolution: "@napi-rs/wasm-runtime@npm:1.3.1"
+  dependencies:
+    "@tybys/wasm-util": "npm:^0.11.0"
+  peerDependencies:
+    "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+    "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+  checksum: 10c0/a8f6f0a98e65f21ef8b500b4ef23a1e51328b548759119753687284223a11fc82c86f4c5bd8556c72eb34660f425cac87fd6d21b623e7b761bcdab8e4b19b701
   languageName: node
   linkType: hard
 
@@ -7202,7 +7163,7 @@ __metadata:
     "@expo-google-fonts/manrope": "npm:^0.4.2"
     "@expo-google-fonts/noto-sans-sc": "npm:^0.4.3"
     "@napi-rs/image": "npm:1.17.1"
-    "@napi-rs/image-wasm32-wasi": "npm:1.17.0"
+    "@napi-rs/image-wasm32-wasi": "npm:1.17.1"
     "@radix-ui/react-dialog": "npm:^1.1.18"
     "@radix-ui/react-popover": "npm:^1.1.18"
     "@radix-ui/react-progress": "npm:^1.1.11"
