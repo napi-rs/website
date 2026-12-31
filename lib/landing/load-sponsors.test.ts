@@ -50,4 +50,36 @@ describe('loadSponsors bypassCache', () => {
     await loadSponsors({ bypassCache: true }) // forces fetch #2
     expect(calls).toBe(2)
   })
+
+  it('still surfaces hand-curated extras when GitHub returns no sponsors', async () => {
+    const out = await loadSponsors({ bypassCache: true })
+    expect(out.gold).toEqual([
+      {
+        name: 'Neon',
+        img: '/img/sponsors/neon.png',
+        url: 'https://neon.com',
+      },
+    ])
+  })
+})
+
+describe('loadSponsors without a GitHub token', () => {
+  beforeEach(() => {
+    ;(globalThis as unknown as { __env__: Record<string, string> }).__env__ = {}
+  })
+  afterEach(() => {
+    delete (globalThis as unknown as { __env__?: Record<string, string> })
+      .__env__
+  })
+
+  it('returns extras so the wall is not blank', async () => {
+    const out = await loadSponsors({ bypassCache: true })
+    expect(out.gold[0]).toEqual({
+      name: 'Neon',
+      img: '/img/sponsors/neon.png',
+      url: 'https://neon.com',
+    })
+    expect(out.platinum).toEqual([])
+    expect(out.specialThanks).toEqual([])
+  })
 })

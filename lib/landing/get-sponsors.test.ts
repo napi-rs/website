@@ -39,6 +39,16 @@ describe('getCachedSponsors', () => {
     expect(out.platinum[0].name).toBe('KV')
     expect(loadLive).not.toHaveBeenCalled()
   })
+  it('merges hand-curated extras onto a KV snapshot that predates them', async () => {
+    const loadLive = vi.fn(async () => live)
+    const out = await getCachedSponsors(
+      kvWith({ [DATA_KEY]: JSON.stringify(cached) }),
+      loadLive,
+    )
+    expect(out.gold.map((s) => s.name)).toEqual(['Neon'])
+    expect(out.gold[0].url).toBe('https://neon.com')
+    expect(loadLive).not.toHaveBeenCalled()
+  })
   it('falls back to live when KV is empty', async () => {
     const loadLive = vi.fn(async () => live)
     const out = await getCachedSponsors(kvWith({}), loadLive)
