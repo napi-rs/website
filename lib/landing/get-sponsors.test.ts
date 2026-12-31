@@ -49,6 +49,19 @@ describe('getCachedSponsors', () => {
     expect(out.gold[0].url).toBe('https://neon.com')
     expect(loadLive).not.toHaveBeenCalled()
   })
+  it('still merges extras onto a degraded (empty) live fetch', async () => {
+    const emptyLive: WashedSponsors = {
+      specialThanks: [],
+      platinum: [],
+      gold: [],
+      sliver: [],
+      backers: [],
+    }
+    const loadLive = vi.fn(async () => emptyLive)
+    const out = await getCachedSponsors(undefined, loadLive)
+    expect(out.gold.map((s) => s.name)).toEqual(['Neon'])
+    expect(out.platinum).toEqual([])
+  })
   it('falls back to live when KV is empty', async () => {
     const loadLive = vi.fn(async () => live)
     const out = await getCachedSponsors(kvWith({}), loadLive)

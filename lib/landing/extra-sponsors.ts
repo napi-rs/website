@@ -57,3 +57,33 @@ export function mergeExtraSponsors(washed: WashedSponsors): WashedSponsors {
   }
   return next
 }
+
+function dropExtras(items: WashedSponsor[]): WashedSponsor[] {
+  return items.filter(
+    (item) => !EXTRA_SPONSORS.some(({ sponsor }) => sameSponsor(item, sponsor)),
+  )
+}
+
+// GitHub-derived tiers with extras stripped. Used by the refresh degraded-fetch
+// guard: extras-only (Neon on an otherwise empty wall) must NOT look like a
+// healthy snapshot, or a GitHub outage would clobber KV/R2 with just extras.
+export function withoutExtraSponsors(washed: WashedSponsors): WashedSponsors {
+  return {
+    specialThanks: dropExtras(washed.specialThanks),
+    platinum: dropExtras(washed.platinum),
+    gold: dropExtras(washed.gold),
+    sliver: dropExtras(washed.sliver),
+    backers: dropExtras(washed.backers),
+  }
+}
+
+export function isGitHubDerivedEmpty(washed: WashedSponsors): boolean {
+  const github = withoutExtraSponsors(washed)
+  return (
+    github.specialThanks.length === 0 &&
+    github.platinum.length === 0 &&
+    github.gold.length === 0 &&
+    github.sliver.length === 0 &&
+    github.backers.length === 0
+  )
+}

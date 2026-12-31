@@ -5,6 +5,7 @@
 // The caller injects the wasm modules, the fresh loader, fonts, and (optionally)
 // an avatar fetcher, so this is fully unit-testable in Node.
 
+import { isGitHubDerivedEmpty } from '../landing/extra-sponsors.ts'
 import type { WashedSponsors } from '../landing/sponsors.ts'
 import {
   capBackers,
@@ -58,19 +59,11 @@ export async function hashSponsors(data: WashedSponsors): Promise<string> {
     .join('')
 }
 
-// A healthy fetch always includes the Special Thanks entry, so an all-empty
-// washed list means loadSponsors degraded (no token / non-200 / GraphQL error
-// / timeout — it returns empty, never throws). Used to refuse publishing a
-// degraded snapshot (see the guard in refreshSponsorsCache).
-function isEmpty(data: WashedSponsors): boolean {
-  return (
-    data.specialThanks.length === 0 &&
-    data.platinum.length === 0 &&
-    data.gold.length === 0 &&
-    data.sliver.length === 0 &&
-    data.backers.length === 0
-  )
-}
+// A healthy fetch always includes the Special Thanks entry. All-empty means
+// loadSponsors degraded (no token / non-200 / GraphQL error / timeout — it
+// returns empty, never throws). Extras-only (hand-curated Neon on an otherwise
+// empty wall) is the same class of failure: extras are merged on the landing
+// read path, and must not look like a publishable snapshot.
 
 export async function refreshSponsorsCache(
   deps: RefreshDeps,
@@ -87,8 +80,9 @@ export async function refreshSponsorsCache(
   // manifest" empty writer that later reached writeSnapshot could clobber a
   // snapshot a concurrent good refresh published in the meantime. Skipping the
   // write entirely closes that race. (A healthy fetch always includes the
-  // Special Thanks entry, so all-empty reliably means degraded.)
-  if (isEmpty(data)) {
+  // Special Thanks entry, so GitHub-derived-empty — including extras-only —
+  // reliably means degraded.)
+  if (isGitHubDerivedEmpty(data)) {
     return {
       version: current?.version ?? version,
       changed: false,

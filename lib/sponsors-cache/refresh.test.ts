@@ -18,6 +18,7 @@ import { ensureYoga } from '../sponsors-image/card.ts'
 import { ensureResvg } from '../sponsors-image/resvg.ts'
 import type { SatoriFont } from '../sponsors-image/fonts.ts'
 import type { ImageFetcher } from '../sponsors-image/avatars.ts'
+import { mergeExtraSponsors } from '../landing/extra-sponsors.ts'
 import { wash, type WashedSponsors } from '../landing/sponsors.ts'
 
 const yogaMod = new WebAssembly.Module(
@@ -188,6 +189,25 @@ describe('refreshSponsorsCache', () => {
     expect((await readData(kv))?.platinum[0].name).toBe('A')
     expect(r2.store.size).toBe(4)
     expect((await readManifest(kv))?.version).toBe(seeded.version)
+  })
+
+  it('extras-only (degraded GitHub + merged extras) does NOT overwrite an existing snapshot', async () => {
+    const kv = fakeKV(),
+      r2 = fakeR2()
+    const seeded = await refreshSponsorsCache(deps(kv, r2))
+    const putKv = vi.spyOn(kv, 'put')
+    const putR2 = vi.spyOn(r2, 'put')
+    const extrasOnly = mergeExtraSponsors(wash({}))
+    expect(extrasOnly.gold[0]?.name).toBe('Neon')
+    const result = await refreshSponsorsCache(
+      deps(kv, r2, { loadFresh: async () => extrasOnly, force: true }),
+    )
+    expect(result.changed).toBe(false)
+    expect(result.imageCount).toBe(0)
+    expect(result.version).toBe(seeded.version)
+    expect(putKv).not.toHaveBeenCalled()
+    expect(putR2).not.toHaveBeenCalled()
+    expect((await readData(kv))?.platinum[0].name).toBe('A')
   })
 
   it('degraded (empty) loadFresh never publishes, even on a cold cache', async () => {

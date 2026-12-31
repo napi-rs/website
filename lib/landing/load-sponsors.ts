@@ -9,9 +9,12 @@ import { wash, type RawSponsor, type WashedSponsors } from './sponsors.ts'
 // sponsors of the `napi-rs` ORG ONLY — the wall represents sponsors of the
 // project, not any individual maintainer's personal account — bucket them into
 // the site's tier ladder, and wash them into the `{ name, img, url }` shape the
-// UI consumes. Hand-curated extras (see extra-sponsors.ts) are merged on every
-// return so a sponsor of a maintainer's personal account still appears, and so
-// that list survives KV/cron regeneration of the GitHub-derived snapshot.
+// UI consumes. Hand-curated extras (see extra-sponsors.ts) are merged onto a
+// SUCCESSFUL GitHub payload so KV snapshots / README cards include them. Failure
+// / no-token paths stay all-empty so refreshSponsorsCache's degraded-fetch
+// guard still refuses to publish an outage. The landing read path
+// (getCachedSponsors) merges extras separately, so Neon still renders on the
+// page even when GitHub is down.
 //
 // Requires a CLASSIC PAT in `GITHUB_TOKEN` with `read:org` + `read:user`.
 // Fine-grained tokens CANNOT read the Sponsors API (tier data comes back
@@ -161,9 +164,9 @@ export async function loadSponsors(options?: {
 
   const token = env.GITHUB_TOKEN
   if (!token) {
-    // The Sponsors API requires auth; without a token the GitHub-derived tiers
-    // stay empty, but hand-curated extras still render.
-    return mergeExtraSponsors(wash({}))
+    // The Sponsors API requires auth. Stay empty (do not merge extras) so a
+    // refresh cannot publish an extras-only snapshot over a healthy KV wall.
+    return wash({})
   }
 
   try {
@@ -181,7 +184,7 @@ export async function loadSponsors(options?: {
       logger.error('sponsors: GitHub GraphQL responded non-200', {
         status: res.status,
       })
-      return mergeExtraSponsors(wash({}))
+      return wash({})
     }
 
     const body = (await res.json()) as {
@@ -200,7 +203,7 @@ export async function loadSponsors(options?: {
       logger.error('sponsors: GitHub GraphQL errors', {
         errors: JSON.stringify(body.errors),
       })
-      return mergeExtraSponsors(wash({}))
+      return wash({})
     }
 
     const org = body.data?.org?.sponsorshipsAsMaintainer
@@ -221,6 +224,6 @@ export async function loadSponsors(options?: {
     logger.error('sponsors: failed to load from GitHub', {
       error: err instanceof Error ? err.message : String(err),
     })
-    return mergeExtraSponsors(wash({}))
+    return wash({})
   }
 }

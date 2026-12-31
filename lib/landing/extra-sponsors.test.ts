@@ -1,6 +1,10 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vite-plus/test'
-import { EXTRA_SPONSORS, mergeExtraSponsors } from './extra-sponsors.ts'
+import {
+  EXTRA_SPONSORS,
+  isGitHubDerivedEmpty,
+  mergeExtraSponsors,
+} from './extra-sponsors.ts'
 import type { WashedSponsors } from './sponsors.ts'
 
 function empty(): WashedSponsors {
@@ -83,5 +87,35 @@ describe('mergeExtraSponsors', () => {
     const input = empty()
     mergeExtraSponsors(input)
     expect(input.gold).toEqual([])
+  })
+})
+
+describe('isGitHubDerivedEmpty', () => {
+  it('is true for an all-empty wall and for extras-only', () => {
+    expect(isGitHubDerivedEmpty(empty())).toBe(true)
+    expect(isGitHubDerivedEmpty(mergeExtraSponsors(empty()))).toBe(true)
+  })
+
+  it('is false when any GitHub-derived sponsor remains', () => {
+    expect(
+      isGitHubDerivedEmpty({
+        ...empty(),
+        platinum: [{ name: 'A', img: 'x', url: 'y' }],
+      }),
+    ).toBe(false)
+    expect(
+      isGitHubDerivedEmpty(
+        mergeExtraSponsors({
+          ...empty(),
+          specialThanks: [
+            {
+              name: 'VoidZero',
+              img: 'x',
+              url: 'https://github.com/voidzero-dev',
+            },
+          ],
+        }),
+      ),
+    ).toBe(false)
   })
 })
