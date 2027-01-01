@@ -6774,16 +6774,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"markdown-exit@npm:2.2.0":
-  version: 2.2.0
-  resolution: "markdown-exit@npm:2.2.0"
+"markdown-exit@npm:2.3.0":
+  version: 2.3.0
+  resolution: "markdown-exit@npm:2.3.0"
   dependencies:
     character-entities: "npm:^2.0.2"
     linkify-it: "npm:^6.1.2"
     mdurl: "npm:^2.1.0"
     punycode.js: "npm:^2.3.1"
     uc.micro: "npm:^3.0.0"
-  checksum: 10c0/f044cea45f77dce82c158e868bd7be54790f1970c4fe20d8d05e2dc405fc448a31ae7b5de5d2fd9dc267aa976f845fa85948c114cd73a23c194ec851aa6e19e5
+  checksum: 10c0/81f6f474ddc55496bdb5808bf31769b8d38b0d9d69262cdf95e9fbb524da5ac7d8e9f9abe91653a0fb12dc53f281bd24a465fbb5c900bb1db57921e8b0b30bc1
   languageName: node
   linkType: hard
 
@@ -7223,7 +7223,7 @@ __metadata:
     gsap: "npm:^3.15.0"
     lodash-es: "npm:^4.18.1"
     lucide-react: "npm:^1.22.0"
-    markdown-exit: "npm:2.2.0"
+    markdown-exit: "npm:2.3.0"
     markdown-it: "npm:^15.0.2"
     markdown-it-anchor: "npm:^10.1.0"
     mermaid: "npm:^13.0.0"
