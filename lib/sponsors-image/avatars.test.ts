@@ -91,6 +91,29 @@ describe('inlineSponsorAvatars', () => {
     expect(out.platinum).toHaveLength(0)
   })
 
+  it('resolves site-relative extra-sponsor logos against napi.rs', async () => {
+    const sponsors: WashedSponsors = {
+      ...emptyTiers(),
+      gold: [
+        {
+          name: 'Neon',
+          img: '/img/sponsors/neon.png',
+          url: 'https://neon.com',
+        },
+      ],
+    }
+    const seen: string[] = []
+    const fetchImage: ImageFetcher = async (url) => {
+      seen.push(url)
+      return pngResponse()
+    }
+    const out = await inlineSponsorAvatars(sponsors, fetchImage)
+    expect(seen[0]).toBe('https://napi.rs/img/sponsors/neon.png')
+    expect(out.gold).toHaveLength(1)
+    expect(out.gold[0].name).toBe('Neon')
+    expect(out.gold[0].url).toBe('https://neon.com')
+  })
+
   it('requests a sized avatar from githubusercontent hosts', async () => {
     const sponsors: WashedSponsors = {
       ...emptyTiers(),

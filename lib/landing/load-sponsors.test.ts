@@ -50,4 +50,47 @@ describe('loadSponsors bypassCache', () => {
     await loadSponsors({ bypassCache: true }) // forces fetch #2
     expect(calls).toBe(2)
   })
+
+  it('still surfaces hand-curated extras on a successful empty GitHub payload', async () => {
+    const out = await loadSponsors({ bypassCache: true })
+    expect(out.gold).toEqual([
+      {
+        name: 'Neon',
+        img: '/img/sponsors/neon.png',
+        url: 'https://neon.com',
+      },
+    ])
+  })
+
+  it('does not merge extras onto a non-200 GitHub response', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('nope', { status: 500 })),
+    )
+    const out = await loadSponsors({ bypassCache: true })
+    expect(out).toEqual({
+      specialThanks: [],
+      platinum: [],
+      gold: [],
+      sliver: [],
+      backers: [],
+    })
+  })
+})
+
+describe('loadSponsors without a GitHub token', () => {
+  beforeEach(() => {
+    ;(globalThis as unknown as { __env__: Record<string, string> }).__env__ = {}
+  })
+  afterEach(() => {
+    delete (globalThis as unknown as { __env__?: Record<string, string> })
+      .__env__
+  })
+
+  it('returns empty tiers so a refresh cannot publish extras-only', async () => {
+    const out = await loadSponsors({ bypassCache: true })
+    expect(out.gold).toEqual([])
+    expect(out.platinum).toEqual([])
+    expect(out.specialThanks).toEqual([])
+  })
 })

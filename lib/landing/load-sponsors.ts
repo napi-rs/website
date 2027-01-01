@@ -1,6 +1,7 @@
 import { env } from 'void/env'
 import { logger } from 'void/log'
 
+import { mergeExtraSponsors } from './extra-sponsors.ts'
 import { wash, type RawSponsor, type WashedSponsors } from './sponsors.ts'
 
 // The landing sponsor wall is sourced LIVE from the GitHub Sponsors GraphQL API
@@ -8,7 +9,12 @@ import { wash, type RawSponsor, type WashedSponsors } from './sponsors.ts'
 // sponsors of the `napi-rs` ORG ONLY — the wall represents sponsors of the
 // project, not any individual maintainer's personal account — bucket them into
 // the site's tier ladder, and wash them into the `{ name, img, url }` shape the
-// UI consumes.
+// UI consumes. Hand-curated extras (see extra-sponsors.ts) are merged onto a
+// SUCCESSFUL GitHub payload so KV snapshots / README cards include them. Failure
+// / no-token paths stay all-empty so refreshSponsorsCache's degraded-fetch
+// guard still refuses to publish an outage. The landing read path
+// (getCachedSponsors) merges extras separately, so Neon still renders on the
+// page even when GitHub is down.
 //
 // Requires a CLASSIC PAT in `GITHUB_TOKEN` with `read:org` + `read:user`.
 // Fine-grained tokens CANNOT read the Sponsors API (tier data comes back
@@ -153,12 +159,13 @@ export async function loadSponsors(options?: {
   bypassCache?: boolean
 }): Promise<WashedSponsors> {
   if (!options?.bypassCache && cache && cache.expiresAt > Date.now()) {
-    return cache.value
+    return mergeExtraSponsors(cache.value)
   }
 
   const token = env.GITHUB_TOKEN
   if (!token) {
-    // The Sponsors API requires auth; without a token there is nothing to show.
+    // The Sponsors API requires auth. Stay empty (do not merge extras) so a
+    // refresh cannot publish an extras-only snapshot over a healthy KV wall.
     return wash({})
   }
 
@@ -212,7 +219,7 @@ export async function loadSponsors(options?: {
 
     const value = wash({ specialThanks, ...tiers })
     cache = { value, expiresAt: Date.now() + CACHE_TTL_MS }
-    return value
+    return mergeExtraSponsors(value)
   } catch (err) {
     logger.error('sponsors: failed to load from GitHub', {
       error: err instanceof Error ? err.message : String(err),

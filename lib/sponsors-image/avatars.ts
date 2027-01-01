@@ -44,11 +44,16 @@ export function bytesToBase64(bytes: Uint8Array): string {
   return btoa(binary)
 }
 
+// Site-relative extra-sponsor logos (e.g. `/img/sponsors/neon.png`) are served
+// from this origin. The edge inliner fetches over HTTP, so they need a URL.
+const SITE_ORIGIN = 'https://napi.rs'
+
 // Append `s=120` for github avatar hosts to shrink the payload; leave other
 // hosts untouched. Never throws — a malformed URL is returned as-is.
 function sizedAvatarUrl(url: string): string {
   try {
-    const u = new URL(url)
+    const absolute = url.startsWith('/') ? `${SITE_ORIGIN}${url}` : url
+    const u = new URL(absolute)
     if (u.hostname.endsWith('githubusercontent.com'))
       u.searchParams.set('s', '120')
     return u.toString()
