@@ -130,10 +130,9 @@ const DUPLICATED_WASM_PKG =
 
 // Document paths whose response must be cross-origin isolated (COOP + COEP). The
 // landing serves at `/` and `/en`; the two demo leaves serve at their canonical
-// path AND every locale-prefixed variant that i18n fallback renders 200 (the
-// `/en/*` variants 301-redirect to canonical, so they never serve a document and
-// need no header). Matched on the pathname only (query/hash stripped). Mirrors
-// the void.json `routing.headers` keys for the same paths.
+// path AND every locale-prefixed variant that i18n fallback (or an explicit
+// `/en/…` request) renders 200. Matched on the pathname only (query/hash
+// stripped). Mirrors the void.json `routing.headers` keys for the same paths.
 function needsIsolation(url: string | undefined): boolean {
   if (!url) return false
   const pathname = url.split(/[?#]/, 1)[0]

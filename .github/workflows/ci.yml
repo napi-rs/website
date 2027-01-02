@@ -147,6 +147,12 @@ jobs:
       # its own `vite build`, which would clobber dist/client and drop the
       # sitemap.xml + raw .md emitted by the sitemap step.
       #
+      # Because this `yarn build` runs without VOID_DEPLOY_PROJECT_ID, the
+      # worker is compiled with managedDispatch=false and still applies
+      # void.json redirects/rewrites. void.cloud dispatch also applies those
+      # rules (void 1.22+). Do not add inverse `/en` → `/` 301s: dispatch
+      # rewrites `/` → `/en`, then the worker 301s `/en` back to `/`.
+      #
       # Void >= 0.26 requires the platform connection to be saved in each fresh
       # CI environment before deploying; `--no-login` records the verified
       # connection without authenticating (OIDC supplies the credentials).
