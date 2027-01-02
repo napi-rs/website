@@ -3,8 +3,6 @@
   "output": "server",
   "routing": {
     "redirects": {
-      "/en": { "to": "/", "status": 301 },
-      "/en/*": { "to": "/:splat", "status": 301 },
       "/docs": { "to": "/docs/introduction/getting-started", "status": 301 },
       "/cn/docs": {
         "to": "/cn/docs/introduction/getting-started",

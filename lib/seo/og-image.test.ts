@@ -20,9 +20,9 @@ describe('ogImageUrl', () => {
   })
   it('normalises an explicit /en/ prefix to the unprefixed served path', () => {
     // The deploy prerenderer dispatches pages by their INTERNAL `/en/docs/…`
-    // route (bypassing the edge `/en/*` redirect), so ogImageUrl can receive an
-    // en-prefixed path. The generator writes en cards UNPREFIXED, so the URL
-    // must NOT carry `en/` — `/og/en/…` is a PNG that is never generated (404).
+    // route, so ogImageUrl can receive an en-prefixed path. The generator
+    // writes en cards UNPREFIXED, so the URL must NOT carry `en/` — `/og/en/…`
+    // is a PNG that is never generated (404).
     expect(ogImageUrl('/en/docs/concepts/class')).toBe(
       'https://napi.rs/og/docs/concepts/class.png',
     )
